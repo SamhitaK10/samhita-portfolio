@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samhita Kondareddy</title>
+<meta name="description" content="Interested in language models, interpretability, model behavior, and building reliable AI systems, especially at the intersection of AI and health.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, a little cosmic — a researcher's site.
+   IDEA: a narrative microsite whose one living point cloud first spells a greeting, then re-forms per section.
+   PICTURE: ~3,000 violet/lilac points — "Hi, I'm Samhita" → cloud → helix → ring; they scatter around the cursor.
+   COLOUR and TYPE: violet night #0f0a24, lilac #c9b8ff, orchid #f08bd8, lavender paper band; Instrument Serif + Hanken Grotesk.
+   LAYOUT: fixed WebGL stage, side dot-nav, vertical edge label, dotted giant footer wordmark. Words: only her original copy. */
+:root{color-scheme:dark;--night:#0f0a24;--lilac:#c9b8ff;--orchid:#f08bd8;--ink:#efeaff;--mute:#a79cc9;--paper:#ebe5ff;--line:rgba(201,184,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--lilac);color:#1a0b33;padding:10px 16px;border-radius:999px}
+.skip:focus{left:12px}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(155,123,255,.16),transparent 62%);opacity:0;transition:opacity .4s;will-change:transform}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);mix-blend-mode:difference;color:#fff;transition:opacity 1s .3s}
+.mono{font:28px/1 "Instrument Serif",serif;text-decoration:none;letter-spacing:.04em}
+header nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+header nav a{text-decoration:none;opacity:.8}header nav a:hover{opacity:1}
+.edge{position:fixed;left:max(1.6vw,10px);bottom:28px;z-index:15;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;display:flex;align-items:center;gap:12px;mix-blend-mode:difference;color:#fff;opacity:.75;transition:opacity 1s .5s}
+.edge span.bar{width:1px;height:48px;background:currentColor}
+.dots{position:fixed;right:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px;mix-blend-mode:difference;color:#fff;transition:opacity 1s .5s}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:13px;min-height:22px}
+.dots a b{width:9px;height:9px;border-radius:50%;border:1px solid currentColor;flex:none;transition:.3s}
+.dots a span{opacity:0;transform:translateX(6px);transition:.3s}
+.dots a.on b{background:currentColor;transform:scale(1.25)}.dots a.on span,.dots a:hover span{opacity:1;transform:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+main{position:relative;z-index:1}
+section{position:relative;padding:clamp(72px,10vw,140px) max(8vw,22px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orchid);box-shadow:0 0 12px var(--orchid)}
+#intro{min-height:100svh;display:flex;align-items:center}
+#intro .wrap{width:100%;transition:opacity 1.2s .2s,transform 1.2s .2s cubic-bezier(.2,.7,.2,1)}
+h1{font:400 clamp(64px,11vw,168px)/.9 "Instrument Serif",serif;margin:22px 0 28px;max-width:9ch;text-wrap:balance}
+h1 i{color:var(--lilac)}
+.lede{max-width:34ch;font-size:clamp(18px,1.6vw,21px);color:#d6cdf5;margin:0 0 34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;background:rgba(23,15,54,.55);backdrop-filter:blur(6px);transition:border-color .25s,background .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.chip:hover{border-color:var(--lilac);background:rgba(201,184,255,.12)}
+.scrollcue{position:absolute;left:50%;bottom:28px;width:1px;height:42px;background:linear-gradient(var(--lilac),transparent);animation:drip 2s ease-in-out infinite;transition:opacity 1s 1s}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+body.intro{overflow:hidden}
+body.intro header,body.intro .edge,body.intro .dots,body.intro .scrollcue{opacity:0;transition-delay:0s}
+body.intro #intro .wrap{opacity:0;transform:translateY(30px);transition-delay:0s}
+.paper{background:var(--paper);color:#1c0f45}
+.sechead{margin-bottom:48px}
+.sechead h2{font:400 clamp(48px,7vw,96px)/1 "Instrument Serif",serif;margin:0}
+.pub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;padding:34px 0;border-top:1px solid rgba(28,15,69,.18);align-items:start}
+.pub:last-child{border-bottom:1px solid rgba(28,15,69,.18)}
+.pub .meta{font-size:14px;color:#5b4b8a}
+.pub h3{font:400 clamp(28px,3vw,40px)/1.08 "Instrument Serif",serif;margin:0 0 10px;text-wrap:balance}
+.pub h3 a{text-decoration:none;background:linear-gradient(#7c4dff,#7c4dff) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.pub h3 a:hover{background-size:100% 1px}
+.pub .sub{font:italic 22px/1.2 "Instrument Serif",serif;color:#4a2fa8;margin:-4px 0 10px}
+.pub p{margin:0 0 14px;color:#3d2e6e;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(124,77,255,.1);color:#4a2fa8}
+.links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(28,15,69,.25);font-size:14px;text-decoration:none;transition:.2s}
+.links a:hover{background:#1c0f45;color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(15,10,36,.42);backdrop-filter:blur(3px);transition:transform .35s,border-color .35s;overflow:hidden;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(201,184,255,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(201,184,255,.45)}.card:hover::before{opacity:1}
+.card h3{font:400 32px/1.05 "Instrument Serif",serif;margin:0 0 10px}
+.card p{color:#cfc6ee;margin:0 0 18px;font-size:16px}
+.card .tags{margin-top:auto}
+.card .tag{background:rgba(201,184,255,.1);color:var(--lilac)}
+.card .links{justify-content:flex-start;margin-top:16px}
+.card .links a{border-color:var(--line)}.card .links a:hover{background:var(--lilac);color:#1a0b33}
+footer{position:relative;z-index:1;padding:clamp(90px,14vw,200px) max(5vw,18px) 28px}
+.word{font:400 clamp(70px,19vw,300px)/.85 "Instrument Serif",serif;margin:0;text-align:center;background:radial-gradient(circle,var(--lilac) 38%,transparent 42%) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.foot{font-size:13px;color:var(--mute);margin-top:18px;text-align:center}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.dots{display:none}.pub{grid-template-columns:minmax(0,1fr);gap:10px}.links{justify-content:flex-start}}
+@media(max-width:600px){header nav{display:none}.edge{display:none}h1{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="intro">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+
+<header>
+  <a class="mono" href="#intro" aria-label="Samhita Kondareddy">SK</a>
+  <nav aria-label="Primary">
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="https://github.com/SamhitaK10">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=o5euoq4AAAAJ">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/samhita-kondareddy-2169162a7">LinkedIn</a>
+  </nav>
+</header>
+
+<div class="edge" aria-hidden="true"><span>Stanford CS</span><span class="bar"></span><span>Samhita Kondareddy</span></div>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#intro" data-s="intro"><span>Samhita Kondareddy</span><b></b></a>
+  <a href="#publications" data-s="publications"><span>Publications</span><b></b></a>
+  <a href="#projects" data-s="projects"><span>Projects</span><b></b></a>
+</nav>
+
+<main id="main">
+  <section id="intro" data-shape="0">
+    <div class="wrap">
+      <div class="eyebrow">Stanford CS</div>
+      <h1>Samhita <i>Kondareddy</i></h1>
+      <p class="lede">Interested in language models, interpretability, model behavior, and building reliable AI systems, especially at the intersection of AI and health.</p>
+      <div class="chips">
+        <a class="chip mag" href="https://github.com/SamhitaK10">GitHub</a>
+        <a class="chip mag" href="https://scholar.google.com/citations?user=o5euoq4AAAAJ">Google Scholar</a>
+        <a class="chip mag" href="https://www.linkedin.com/in/samhita-kondareddy-2169162a7">LinkedIn</a>
+        <a class="chip mag" href="mailto:samhitakondareddy@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </section>
+
+  <section id="publications" class="paper" data-shape="1">
+    <div class="wrap">
+      <div class="sechead reveal"><h2>Publications</h2></div>
+      <div id="pubs"></div>
+    </div>
+  </section>
+
+  <section id="projects" data-shape="2">
+    <div class="wrap">
+      <div class="sechead reveal"><h2>Projects</h2></div>
+      <div class="grid" id="projs"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="end" data-shape="3">
+  <p class="word" aria-hidden="true">Samhita</p>
+  <div class="foot">© 2026 Samhita Kondareddy</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const pubs=[
+ {y:"2026",v:"Zenodo preprint",t:"Style Without Erasure: Measuring and Removing Speaker-Style Sensitivity in Language Models",d:"Studies how speaker-style cues influence language-model behavior and whether this sensitivity can be reduced while preserving broader model behavior.",tags:["LLM behavior","Interpretability","Model evaluation"],links:[["Paper","https://doi.org/10.5281/zenodo.22305435"],["Code","https://github.com/SamhitaK10/style-without-erasure"],["Model","https://huggingface.co/samhitak10/qwen2.5-1.5b-style-without-erasure-lora"]]},
+ {y:"2026",v:"Zenodo preprint",t:"DiaLense: A Framework for Auditing Interactional Bias in Clinical Conversational AI",d:"A model-agnostic evaluation framework for measuring interactional bias and communication-style sensitivity in clinical conversational AI.",tags:["Interactional bias","LLM behavior","Model evaluation"],links:[["Paper","https://doi.org/10.5281/zenodo.21981523"],["Code","https://github.com/SamhitaK10/DiaLense"]]},
+ {y:"2026",v:"medRxiv preprint",t:"EquiLense",s:"Integrating Group and Individual Fairness Auditing in Clinical AI",d:"Combines group and individual fairness auditing to evaluate clinical prediction models beyond aggregate subgroup performance.",tags:["Fairness","Model evaluation"],links:[["Paper","https://doi.org/10.1101/2025.09.03.25334999"]]}
+];
+const projs=[
+ {t:"NEXUS",d:"A multi-agent hospital routing system that ranks facilities using symptoms, availability, distance, wait time, and specialty fit.",tags:["React","TypeScript","FastAPI","LangGraph","Leaflet"],links:[["GitHub","https://github.com/SamhitaK10/Nexus-Hospital-Finder"],["Demo","https://nexus-hospital-finder.vercel.app/"]]},
+ {t:"Fetal Echo Quality Classifier",d:"A six-class fetal ultrasound quality assessment system with EfficientNet-B3 inference and EigenCAM explanations.",tags:["PyTorch","EfficientNet-B3","EigenCAM","FastAPI"],links:[["GitHub","https://github.com/SamhitaK10/fetal-echo-quality-classifier"]]},
+ {t:"Clinical Drift Monitor",d:"A subgroup-aware clinical model monitor for detecting shifts in inputs and prediction scores before outcome labels arrive.",tags:["Python","pandas","scikit-learn","SciPy"],links:[["GitHub","https://github.com/SamhitaK10/clinical-drift-monitor"]]},
+ {t:"Clarity Coach",d:"Conversational interview coach that analyzes spoken responses, scores communication quality, and generates voice feedback with adaptive follow-up questions.",tags:["Express","Whisper","ElevenLabs"],links:[["GitHub","https://github.com/SamhitaK10/clarity-coach"],["Demo","https://devpost.com/software/clarity-coach-1oxkvl"]]},
+ {t:"Scan Quality Check",d:"Ultrasound quality assessment system using CNN inference, uncertainty thresholds, and guideline-grounded feedback on capture quality.",tags:["TensorFlow","Keras","Gradio","RAG"],links:[["GitHub","https://github.com/SamhitaK10/Scan-Quality-Check"],["Demo","https://huggingface.co/spaces/samhitak10/scan-quality-demo"]]},
+ {t:"Medirae",d:"A Streamlit prototype for scan review, clinician notes, timestamped result history, and text report export.",tags:["Python","Streamlit","SQLite","scikit-learn"],links:[["GitHub","https://github.com/SamhitaK10/Medirae"],["Demo","https://youtu.be/VgzUihuoQ10"]]}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tagH=a=>`<div class="tags">${a.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>`;
+const linkH=a=>`<div class="links">${a.map(([l,u])=>`<a class="mag" href="${u}">${l}</a>`).join("")}</div>`;
+document.getElementById("pubs").innerHTML=pubs.map(p=>`<article class="pub reveal"><div><h3><a href="${p.links[0][1]}">${esc(p.t)}</a></h3>${p.s?`<div class="sub">${esc(p.s)}</div>`:""}<p>${esc(p.d)}</p>${tagH(p.tags)}</div>${linkH(p.links)}</article>`).join("");
+document.getElementById("projs").innerHTML=projs.map(p=>`<article class="card reveal"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${tagH(p.tags)}${linkH(p.links)}</article>`).join("");
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer=matchMedia("(pointer: fine)").matches;
+
+/* reveal on scroll */
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObs.observe(el));
+
+/* mouse state */
+let mx=0,my=0,mxN=0,myN=0,lastMove=-1e9;
+const glow=document.getElementById("glow");
+addEventListener("pointermove",e=>{
+  mx=e.clientX;my=e.clientY;mxN=e.clientX/innerWidth*2-1;myN=-(e.clientY/innerHeight*2-1);lastMove=performance.now();
+  if(finePointer&&!reduce){glow.style.opacity=1;glow.style.transform=`translate(${mx}px,${my}px)`}
+},{passive:true});
+document.addEventListener("pointerleave",()=>{glow.style.opacity=0;lastMove=-1e9});
+
+/* magnetic buttons + tilting cards */
+if(finePointer&&!reduce){
+  document.querySelectorAll(".mag").forEach(b=>{
+    b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener("pointerleave",()=>{b.style.transform=""});
+  });
+  document.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px");c.style.transform=`perspective(900px) rotateX(${(.5-y/r.height)*6}deg) rotateY(${(x/r.width-.5)*8}deg) translateY(-4px)`});
+    c.addEventListener("pointerleave",()=>{c.style.transform=""});
+  });
+}
+
+/* intro: "Hi, I'm Samhita" in particles, then the page */
+let intro=!reduce,section=0;
+const endIntro=()=>{if(!intro)return;intro=false;document.body.classList.remove("intro")};
+if(intro){
+  setTimeout(endIntro,6500);
+  ["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,endIntro,{once:true,passive:true}));
+}else document.body.classList.remove("intro");
+
+/* dot nav + section shape */
+const dots=[...document.querySelectorAll(".dots a")];
+const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;if(id!=="end")dots.forEach(d=>d.classList.toggle("on",d.dataset.s===id));section=+e.target.dataset.shape}}),{rootMargin:"-45% 0px -45% 0px"});
+document.querySelectorAll("main section, #end").forEach(s=>secObs.observe(s));
+
+/* particles */
+if(window.THREE){
+  const canvas=document.getElementById("stage");
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.z=9;
+  const N=innerWidth<600?2200:3600;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const make=f=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=f(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a};
+  const cloud=make(()=>{const r=1.9*Math.cbrt(Math.random())**.8,t=rnd(0,6.283),ph=Math.acos(rnd(-1,1));return[r*Math.sin(ph)*Math.cos(t)*1.25,r*Math.cos(ph),r*Math.sin(ph)*Math.sin(t)]});
+  const layers=[6,10,14,10,6];
+  const lattice=make(i=>{const L=i%layers.length,k=Math.floor(Math.random()*layers[L]);return[(L-2)*1.25+gauss()*.05,(k-(layers[L]-1)/2)*.42+gauss()*.05,gauss()*.35]});
+  const helix=make(i=>{const s=Math.random(),y=(s-.5)*6.2,a=s*Math.PI*6+(i%2?Math.PI:0);if(i%9===0){const m=Math.random();return[Math.cos(a)*(1-2*m),y,Math.sin(a)*(1-2*m)]}return[Math.cos(a)*1.05+gauss()*.05,y+gauss()*.03,Math.sin(a)*1.05+gauss()*.05]});
+  const ring=make(()=>{const a=rnd(0,6.283),r=3.6+gauss()*.14;return[Math.cos(a)*r,Math.sin(a)*r*.5+gauss()*.06,Math.sin(a)*r*.5]});
+  let greeting=cloud;
+  const shapes=[cloud,lattice,helix,ring];
+  const pos=make(()=>[gauss()*7,gauss()*5,gauss()*4]);
+  const phase=new Float32Array(N).map(()=>rnd(0,6.283));
+  const col=new Float32Array(N*3);
+  const pal=[new THREE.Color("#c9b8ff"),new THREE.Color("#9b7bff"),new THREE.Color("#f08bd8"),new THREE.Color("#ffffff")];
+  for(let i=0;i<N;i++){const r=Math.random(),c=r<.55?pal[0]:r<.85?pal[1]:r<.97?pal[2]:pal[3];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+  geo.setAttribute("color",new THREE.BufferAttribute(col,3));
+  const mat=new THREE.PointsMaterial({size:.045,vertexColors:true,transparent:true,opacity:.92,depthWrite:false,blending:THREE.AdditiveBlending});
+  const group=new THREE.Group();group.add(new THREE.Points(geo,mat));scene.add(group);
+  const dust=new Float32Array(900*3).map((_,i)=>i%3===0?rnd(-14,14):i%3===1?rnd(-9,9):rnd(-8,2));
+  const dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dust,3));
+  const dustPts=new THREE.Points(dg,new THREE.PointsMaterial({size:.025,color:0x8f7fd0,transparent:true,opacity:.5}));scene.add(dustPts);
+
+  const visH=2*Math.tan(22.5*Math.PI/180)*cam.position.z;
+  /* sample the greeting from a 2D canvas */
+  const buildGreeting=()=>{
+    const narrow=innerWidth<700,W=1400,H=narrow?760:420,c=document.createElement("canvas");c.width=W;c.height=H;
+    const g=c.getContext("2d");g.fillStyle="#fff";g.textBaseline="middle";
+    const fit=(parts,size)=>{let w=0;parts.forEach(([t,it])=>{g.font=`${it?"italic ":""}400 ${size}px "Instrument Serif"`;w+=g.measureText(t).width});return w};
+    const lines=narrow?[[["Hi, I’m",0]],[["Samhita",1]]]:[[["Hi, I’m ",0],["Samhita",1]]];
+    let size=narrow?300:260;while(Math.max(...lines.map(l=>fit(l,size)))>W*.94)size-=8;
+    lines.forEach((l,li)=>{let x=(W-fit(l,size))/2;const y=H/(lines.length+1)*(li+1)+(narrow?(li?-30:30):0);l.forEach(([t,it])=>{g.font=`${it?"italic ":""}400 ${size}px "Instrument Serif"`;g.fillText(t,x,y);x+=g.measureText(t).width})});
+    const d=g.getImageData(0,0,W,H).data,hits=[];
+    for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3)if(d[(y*W+x)*4+3]>140)hits.push(x,y);
+    if(!hits.length)return cloud;
+    const worldW=visH*(innerWidth/innerHeight)*(narrow?.86:.78),sc=worldW/W;
+    return make(()=>{const k=Math.floor(Math.random()*hits.length/2)*2;return[(hits[k]-W/2)*sc+gauss()*.012,-(hits[k+1]-H/2)*sc+gauss()*.012,gauss()*.06]});
+  };
+  if(intro){
+    const fontsReady=document.fonts?Promise.all([document.fonts.load('400 100px "Instrument Serif"'),document.fonts.load('italic 400 100px "Instrument Serif"')]):Promise.resolve();
+    Promise.race([fontsReady,new Promise(r=>setTimeout(r,1500))]).then(()=>{greeting=buildGreeting();setTimeout(endIntro,3200)}).catch(()=>setTimeout(endIntro,500));
+  }
+
+  const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  size();addEventListener("resize",size);
+  if(reduce)pos.set(cloud);
+
+  const offsetX=[2.3,0,2.1,0],offsetY=[0,0,0,-1.9];
+  const ray=new THREE.Vector3(),hit=new THREE.Vector3(),local=new THREE.Vector3();
+  let t=0,spin=0,smx=0;
+  const tick=()=>{
+    t+=.016;
+    const showingText=intro,tgt=showingText?greeting:shapes[section],k=reduce?1:(showingText?.06:.045);
+    /* cursor in the group's own space */
+    const active=finePointer&&!reduce&&performance.now()-lastMove<2500;
+    if(active){
+      ray.set(mxN,myN,.5).unproject(cam).sub(cam.position).normalize();
+      hit.copy(cam.position).addScaledVector(ray,-cam.position.z/ray.z);
+      local.copy(hit);group.worldToLocal(local);
+    }
+    const R=showingText?.9:1.15,R2=R*R;
+    for(let i=0;i<N*3;i+=3){
+      const p=phase[i/3],b=reduce?0:.03;
+      pos[i]+=(tgt[i]+Math.sin(t*.9+p)*b-pos[i])*k;
+      pos[i+1]+=(tgt[i+1]+Math.cos(t*.7+p)*b-pos[i+1])*k;
+      pos[i+2]+=(tgt[i+2]-pos[i+2])*k;
+      if(active){
+        const dx=pos[i]-local.x,dy=pos[i+1]-local.y,d2=dx*dx+dy*dy;
+        if(d2<R2&&d2>1e-6){const d=Math.sqrt(d2),f=(1-d/R)*.22;pos[i]+=dx/d*f;pos[i+1]+=dy/d*f;pos[i+2]+=f*.6*Math.sin(p)}
+      }
+    }
+    geo.attributes.position.needsUpdate=true;
+    /* whole cloud leans toward the mouse */
+    const wide=innerWidth>=900,follow=finePointer&&!reduce?1:0;
+    const tx=showingText?mxN*.25*follow:(wide?offsetX[section]:0)+mxN*.7*follow;
+    const ty=showingText?myN*.15*follow:offsetY[section]+myN*.45*follow;
+    group.position.x+=(tx-group.position.x)*.05;
+    group.position.y+=(ty-group.position.y)*.05;
+    if(!reduce){
+      spin=showingText?spin*.92:spin+(section===2?.006:.0018);
+      smx+=(mxN-smx)*.06;
+      const ry=showingText?smx*.25:spin+smx*.35;
+      group.rotation.y+=(ry-group.rotation.y)*(showingText?.06:.12);
+      group.rotation.x+=(-myN*.3-group.rotation.x)*.05;
+      dustPts.position.x+=(-mxN*.5-dustPts.position.x)*.03;dustPts.position.y+=(-myN*.3-dustPts.position.y)*.03;
+    }
+    renderer.render(scene,cam);
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+}
+</script>
+</body>
+</html>
